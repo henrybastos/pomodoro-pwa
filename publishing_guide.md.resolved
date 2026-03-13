@@ -1,0 +1,49 @@
+# Google Play Publishing Guide
+
+Follow these steps to build and publish your Pomodoro App to the Google Play Store.
+
+## 1. Prerequisites
+- **Android Studio**: Installed and configured.
+- **Google Play Console Account**: ($25 one-time fee).
+- **App Icons**: High-quality icons (512x512 for Play Store).
+
+## 2. Generate Native Assets
+Capacitor uses the `android` folder. To generate all necessary density-specific icons for Android:
+1. Install the assets tool:
+   ```bash
+   pnpm add -D @capacitor/assets
+   ```
+2. Place a high-res `icon-only.png` and `splash.png` in an `assets` folder.
+3. Run the generator:
+   ```bash
+   npx capacitor-assets generate --android
+   ```
+
+## 3. Build & Sign the App
+1. **Build Web Code**:
+   ```bash
+   pnpm run build
+   ```
+2. **Sync to Android**:
+   ```bash
+   npx cap sync android
+   ```
+3. **Open Android Studio**:
+   ```bash
+   npx cap open android
+   ```
+4. **In Android Studio**:
+   - Go to **Build > Generate Signed Bundle / APK**.
+   - Select **Android App Bundle (AAB)** (recommended for Play Store).
+   - Create a new **Key Store** or use an existing one.
+   - Follow the wizard to generate the `.aab` file.
+
+## 4. Upload to Google Play Console
+1. Create a new app in the [Google Play Console](https://play.google.com/console).
+2. Complete the **Initial Setup** (Privacy Policy, App Access, etc.).
+3. Go to **Production > Create new release**.
+4. Upload the `.aab` file generated in Step 3.
+5. Submit for Review!
+
+> [!TIP]
+> Use the [Google Play Console Checklist](https://support.google.com/googleplay/android-developer/answer/9859152) to ensure you don't miss any requirements.
